@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	Gestion de Véhicule | Contact
+{% endblock %}
+
+{% block body %}
+	<main style="background: linear-gradient(135deg, #071B2A 30%, #f4f6f8 30%); min-height: 90vh; padding: 60px 20px; display: flex; justify-content: center; align-items: center;">
+		<div style="max-width: 1000px; width:100%; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0px 15px 40px rgba(0,0,0,0.2); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); overflow: hidden;">
+
+			<div style="background: #0D2B45; color: white; padding: 40px; display: flex; flex-direction: column; justify-content: space-between;">
+				<div>
+					<h2 style="color: #FFA726; font-size: 22px; text-transform: uppercase; margin-bottom: 20px; font-weight: 600;">Cellule Logistique</h2>
+					<p style="font-size: 14px; color: #cbd5e0; line-height: 1.6; margin-bottom: 30px;">Nos équipes d'encadrement et coordinateurs de transport restent joignables pour toute assistance sur l'axe de distribution.</p>
+
+					<div style="display: flex; flex-direction: column; gap: 15px; font-size: 14px;">
+						<p>
+							<strong>📍 Adresse :</strong>
+							Enceinte Industrielle, Mandroseza, Antananarivo 101, Madagascar</p>
+						<p>
+							<strong>📞 Support H24 :</strong>
+							+261 34 74 679 78</p>
+						<p>
+							<strong>✉️ Email :</strong>
+							petrofleet@gmail.com</p>
+					</div>
+				</div>
+
+				<div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 20px; font-size: 13px; color: #FFA726;">
+					<strong>PC Sécurité Routière :</strong>
+					Ouvert tous les jours, 24h/24, y compris les jours fériés.
+				</div>
+			</div>
+
+			<div style="padding: 40px;">
+				<h1 style="font-size: 22px; color: #071B2A; margin-bottom: 10px; text-transform: uppercase; font-weight: 600;">Envoyer une Demande</h1>
+				<p style="color: #666; font-size: 13px; margin-bottom: 25px;">Signaler un retard de convoi, planifier un entretien ou demander un accès sécurisé.</p>
+
+				<form style="display: flex; flex-direction: column; gap: 18px;">
+					<div>
+						<label style="display: block; font-size: 11px; font-weight: 600; color: #071B2A; text-transform: uppercase; margin-bottom: 5px;">Identité de l'intervenant</label>
+						<input type="text" placeholder="Ex: Chauffeur / Chef de dépôt" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">
+					</div>
+					<div>
+						<label style="display: block; font-size: 11px; font-weight: 600; color: #071B2A; text-transform: uppercase; margin-bottom: 5px;">Adresse Email Professionnelle</label>
+						<input type="email" placeholder="nom@entreprise.mg" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">
+					</div>
+					<div>
+						<label style="display: block; font-size: 11px; font-weight: 600; color: #071B2A; text-transform: uppercase; margin-bottom: 5px;">Description détaillée de l'urgence</label>
+						<textarea required rows="4" placeholder="Saisissez ici les détails de la situation opérationnelle..." style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; font-family: inherit; resize: vertical;"></textarea>
+					</div>
+					<button type="submit" style="background: #FFA726; color: #071B2A; border: none; padding: 14px; border-radius: 5px; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px;">
+						Transmettre au PC Logistique
+					</button>
+				</form>
+			</div>
+
+		</div>
+	</main>
+{% endblock %}

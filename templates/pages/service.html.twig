@@ -1,0 +1,111 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion de Véhicules | Services
+{% endblock %}
+
+{% block body %}
+	<style>
+		.service-container {
+			max-width: 1300px;
+			margin: 40px auto;
+			padding: 0 20px;
+			font-family: sans-serif;
+		}
+		.grid-block {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+			gap: 25px;
+			margin-bottom: 40px;
+		}
+		.card-item {
+			background: #fff;
+			border: 1px solid #e2e8f0;
+			padding: 30px;
+			border-radius: 4px;
+			transition: transform 0.2s;
+		}
+		.card-item:hover {
+			border-color: #3182ce;
+		}
+	</style>
+
+	<div class="service-container">
+		<div style="background: #2d3748; padding: 35px; color: white; border-radius: 4px; margin-bottom: 40px;">
+			<h1 style="margin: 0; font-size: 24px; text-transform: uppercase;">Nos Solutions de Transport Industriel</h1>
+			<p style="margin: 10px 0 0 0; color: #a0aec0; font-size: 14px;">Acheminement sécurisé, suivi de maintenance industrielle et conformité réglementaire de la chaîne d'approvisionnement.</p>
+		</div>
+
+		<div class="grid-block">
+			<div class="card-item">
+				<h3 style="color: #2d3748; margin-top: 0;">🚛 Distribution Primaire Hydrocarbures</h3>
+				<p style="font-size: 14px; color: #4a5568; line-height: 1.6; margin: 0;">
+					Prise en charge intégrale des volumes massifs au départ des terminaux côtiers de Toamasina et Mahajanga. Acheminement lourd par citernes compartimentées de grande capacité vers les dépôts centralisés de la capitale.
+				</p>
+			</div>
+
+			<div class="card-item">
+				<h3 style="color: #2d3748; margin-top: 0;">🛠️ Maintenance Préventive & Étalonnage</h3>
+				<p style="font-size: 14px; color: #4a5568; line-height: 1.6; margin: 0;">
+					Maintenance rigoureuse des organes mécaniques sensibles de la flotte. Nous réalisons des épreuves périodiques sur banc de test pour les flexibles, clapets anti-retour et vannes de déchargement pneumatiques.
+				</p>
+			</div>
+
+			<div class="card-item">
+				<h3 style="color: #2d3748; margin-top: 0;">🛡️ Protocoles de Sécurité Industrielle HSSE</h3>
+				<p style="font-size: 14px; color: #4a5568; line-height: 1.6; margin: 0;">
+					Mise en conformité systématique avec la réglementation environnementale. Intégration de kits d'absorption pour hydrocarbures à bord de chaque véhicule et entraînement intensif des équipes aux manœuvres de rétention.
+				</p>
+			</div>
+
+			<div class="card-item">
+				<h3 style="color: #2d3748; margin-top: 0;">📋 Gestion Documentaire & Douanière</h3>
+				<p style="font-size: 14px; color: #4a5568; line-height: 1.6; margin: 0;">
+					Établissement et contrôle automatisé des lettres de voiture chiffrées, des déclarations d'empotage en dépôt et suivi de la taxation de transit pour les matières dangereuses auprès des ministères de tutelle.
+				</p>
+			</div>
+
+			<div class="card-item">
+				<h3 style="color: #2d3748; margin-top: 0;">✈️ Logistique Carburants d'Aviation (Jet A-1)</h3>
+				<p style="font-size: 14px; color: #4a5568; line-height: 1.6; margin: 0;">
+					Transport ultra-critique nécessitant des citernes dédiées exclusivement en aluminium ou acier inoxydable. Procédures strictes de filtration micrométrique et décantation systématique avant livraison aux pistes de l'aéroport.
+				</p>
+			</div>
+
+			<div class="card-item">
+				<h3 style="color: #2d3748; margin-top: 0;">🔄 Optimisation Algorithmique des Itinéraires</h3>
+				<p style="font-size: 14px; color: #4a5568; line-height: 1.6; margin: 0;">
+					Réduction active des trajets de retour à vide par couplage de données géographiques. Amélioration directe de la marge d'exploitation de la flotte en diminuant l'usure prématurée des gommes de pneus.
+				</p>
+			</div>
+		</div>
+
+		<div style="background: white; border: 1px solid #e2e8f0; padding: 30px; border-radius: 4px; margin-bottom: 40px;">
+			<h3 style="margin-top:0; color: #2d3748;">🔄 PIPELINE OPÉRATIONNEL D'UN CONVOI STANDARD</h3>
+			<p style="font-size: 14px; color: #718096; margin-bottom: 25px;">Voici le cycle de traitement exécuté de manière logicielle et physique pour chaque chargement.</p>
+
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; font-size: 13px;">
+				<div style="background: #edf2f7; padding: 15px; border-radius: 4px;">
+					<div style="font-weight: bold; color: #3182ce; margin-bottom: 5px;">01 / EMPOTAGE</div>
+					Vérification cuve vide, mise à la terre et chargement scellé au dépôt de Toamasina.
+				</div>
+				<div style="background: #edf2f7; padding: 15px; border-radius: 4px;">
+					<div style="font-weight: bold; color: #3182ce; margin-bottom: 5px;">02 / EN ROUTE</div>
+					Suivi GPS actif de la vitesse et maintien du verrouillage automatique des vannes.
+				</div>
+				<div style="background: #edf2f7; padding: 15px; border-radius: 4px;">
+					<div style="font-weight: bold; color: #3182ce; margin-bottom: 5px;">03 / CONTRÔLE</div>
+					Vérification de la température du produit et calcul de la masse volumique à mi-chemin.
+				</div>
+				<div style="background: #edf2f7; padding: 15px; border-radius: 4px;">
+					<div style="font-weight: bold; color: #3182ce; margin-bottom: 5px;">04 / DÉPOTAGE</div>
+					Ouverture des vannes par token numérique sécurisé et déchargement dans les cuves client.
+				</div>
+			</div>
+		</div>
+
+		<div style="background: #2d3748; color: white; padding: 25px; border-radius: 4px; text-align: center;">
+			<h4 style="margin: 0 0 10px 0; color: #63b3ed; font-size: 14px;">CONFORMITÉ TECHNIQUE INTERNATIONALE</h4>
+			<p style="margin: 0; font-size: 13px; color: #a0aec0; line-height: 1.5;">Nos procédures logistiques intègrent les spécifications de sécurité de l'Accord européen relatif au transport international des marchandises dangereuses par route (ADR), transposé pour le réseau routier de Madagascar.</p>
+		</div>
+	</div>
+{% endblock %}

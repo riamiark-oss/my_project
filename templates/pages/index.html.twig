@@ -1,0 +1,91 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	Gestion de véhicules | Accueil Logistique Pétrolière Madagascar
+{% endblock %}
+
+{% block body %}
+	<main>
+		<div id="banniere">
+			<div id="banniere-image">
+				<h1>Gestion logistique pour le transport
+					<span class="mot">pétrolier</span>
+				</h1>
+				<p>
+					Une solution centralisée pour optimiser votre flotte de camions-citernes à travers Madagascar.Assurez le suivi en temps réel de vos livraisons sur les grands axes, de Toamasina vers Antananarivo ou jusqu'à Fianarantsoa, tout en maîtrisant votre consommation de carburant et la maintenance de vos véhicules face aux exigences routières.
+				</p>
+				<div class="banniere-btns">
+					<button class="btn-voir-services">
+						Planifier une démo
+					</button>
+					<button class="btn-commencer">Accéder au Dashboard</button>
+				</div>
+			</div>
+		</div>
+
+		<section>
+			<div class="stat">
+				<div class="cams">
+					<h2>32</h2>
+					<h3>Citernes en transit</h3>
+				</div>
+
+				<div class="chauffeur">
+					<h2>28</h2>
+					<h3>Chauffeurs sur route</h3>
+				</div>
+
+				<div class="livraison">
+					<h2>156</h2>
+					<h3>Livraisons régionales</h3>
+				</div>
+
+				<div class="carburant">
+					<h2>72%</h2>
+					<h3>Capacité de cuve moyenne</h3>
+				</div>
+			</div>
+
+			<div class="services">
+				<h1>Nos Fonctionnalités Clés</h1>
+				<div class="service-grid">
+					<div class="service-item">
+						<img src="images/bx-truck.svg" alt="Gestion Flotte" class="service-icon">
+						<h2>Gestion de la Flotte</h2>
+						<p>Suivi complet des camions-citernes, gestion des documents administratifs (patentes, assurances) et affectation des remorques pour chaque trajet interprovincial.</p>
+					</div>
+
+					<div class="service-item">
+						<img src="images/cle.png" alt="Maintenance" class="service-icon">
+						<h2>Maintenance Préventive</h2>
+						<p>Programmation des entretiens réguliers adaptés à l'usure sur les routes nationales. Alertes automatiques pour les vidanges et le remplacement des pièces critiques.</p>
+					</div>
+
+					<div class="service-item">
+						<img src="images/bx-location.svg" alt="Suivi GPS" class="service-icon">
+						<h2>Suivi GPS & Télématique</h2>
+						<p>Localisation en temps réel de votre flotte sur la carte de Madagascar. Contrôle des itinéraires, des arrêts non autorisés et optimisation des temps de trajet.</p>
+					</div>
+
+					<div class="service-item">
+						<img src="images/Carburant.svg" alt="Carburant" class="service-icon">
+						<h2>Contrôle du Carburant</h2>
+						<p>Surveillance stricte des niveaux de cuve. Détection instantanée des anomalies de consommation, des baisses de niveau inexpliquées ou des risques de vol.</p>
+					</div>
+
+					<div class="service-item">
+						<img src="images/Rapport.svg" alt="Rapport" class="service-icon">
+						<h2>Rapports Analytiques</h2>
+						<p>Génération de tableaux de bord détaillés sur la rentabilité par voyage, les coûts kilométriques et les performances de chaque chauffeur de la compagnie.</p>
+					</div>
+
+					<div class="service-item">
+						<img src="images/bx-shield-alt-2.svg" alt="Sécurité" class="service-icon">
+						<h2>Sécurité & Accès</h2>
+						<p>Système de droits hiérarchisés. Gestion sécurisée des profils utilisateurs (administrateurs, logisticiens, mécaniciens) avec un historique complet des actions.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+{% endblock %}

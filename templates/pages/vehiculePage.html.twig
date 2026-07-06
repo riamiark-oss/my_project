@@ -1,0 +1,1177 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	Gestion de Véhicule | Flotte de Citernes
+{% endblock %}
+
+{% block body %}
+	<style>:root
+	{
+		--bg-dashboard: #f4f6f9;
+		--card-bg: #ffffff;
+		--text-main: #2c3e50;
+		--text-muted: #7f8c8d;
+		--border-color: #e2e8f0;
+
+		/* Couleurs de Statut & Produits */
+		--primary: #2563eb;
+		--primary-hover: #1d4ed8;
+		--secondary: #64748b;
+		--success: #10b981;
+		--warning: #f59e0b;
+		--danger: #ef4444;
+		--info: #06b6d4;
+
+		/* Typographie & Coins */
+		--font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+		--radius: 8px;
+		--shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+		--transition: all 0.2s ease-in-out;
+	}
+
+	.dashboard-container {
+		font-family: var(--font-sans);
+		background-color: var(--bg-dashboard);
+		color: var(--text-main);
+		padding: 2rem;
+		min-height: 100vh;
+		box-sizing: border-box;
+	}
+
+	/* --- 2. EN-TÊTE & BOUTONS --- */
+	.page-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.header-title h1 {
+		font-size: 1.75rem;
+		font-weight: 700;
+		margin: 0 0 0.25rem;
+		color: #1e293b;
+	}
+
+	.header-title .subtitle {
+		color: var(--text-muted);
+		margin: 0;
+		font-size: 0.95rem;
+	}
+
+	.header-actions {
+		display: flex;
+		gap: 0.75rem;
+	}
+
+	.section-divider {
+		border: 0;
+		height: 1px;
+		background-color: var(--border-color);
+		margin: 1.5rem 0 2rem;
+	}
+
+	/* Boutons */
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.625rem 1.25rem;
+		border-radius: var(--radius);
+		font-size: 0.875rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: var(--transition);
+		border: 1px solid transparent;
+	}
+
+	.btn-primary {
+		background-color: var(--primary);
+		color: white;
+	}
+
+	.btn-primary:hover {
+		background-color: var(--primary-hover);
+	}
+
+	.btn-secondary {
+		background-color: var(--card-bg);
+		border-color: var(--border-color);
+		color: #475569;
+	}
+
+	.btn-secondary:hover {
+		background-color: #f8fafc;
+		border-color: #cbd5e1;
+	}
+
+	/* --- 3. GRILLE DE STATISTIQUES (CARDS) --- */
+	.stats-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 1.5rem;
+		margin-bottom: 2rem;
+	}
+
+	.stat-card {
+		background: var(--card-bg);
+		border-radius: var(--radius);
+		padding: 1.25rem;
+		box-shadow: var(--shadow);
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		border-left: 4px solid var(--secondary);
+	}
+
+	.stat-card.total {
+		border-left-color: var(--primary);
+	}
+	.stat-card.success {
+		border-left-color: var(--success);
+	}
+	.stat-card.warning {
+		border-left-color: var(--warning);
+	}
+	.stat-card.danger {
+		border-left-color: var(--danger);
+	}
+
+	.stat-icon-wrapper {
+		width: 48px;
+		height: 48px;
+		border-radius: 50%;
+		background-color: #f8fafc;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	.stat-icon-wrapper img {
+		width: 24px;
+		height: 24px;
+	}
+
+	/* Indicateur en ligne personnalisé */
+	.status-indicator.online {
+		width: 12px;
+		height: 12px;
+		background-color: var(--success);
+		border-radius: 50%;
+		display: inline-block;
+		position: relative;
+		box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+	}
+
+	.stat-details h2 {
+		font-size: 1.75rem;
+		font-weight: 700;
+		margin: 0;
+		line-height: 1;
+	}
+
+	.stat-details h3 {
+		font-size: 0.875rem;
+		color: var(--text-muted);
+		font-weight: 500;
+		margin: 0.25rem 0 0.5rem;
+	}
+
+	.stat-trend {
+		font-size: 0.75rem;
+		font-weight: 600;
+		margin: 0;
+	}
+
+	.stat-trend.positive {
+		color: var(--success);
+	}
+	.stat-trend.negative {
+		color: var(--danger);
+	}
+	.stat-subtext {
+		font-size: 0.75rem;
+		color: var(--text-muted);
+		margin: 0;
+	}
+
+	/* --- 4. STRUCTURE DES CARTES DE SECTION --- */
+	.section-card {
+		background: var(--card-bg);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow);
+		margin-bottom: 2rem;
+		border: 1px solid var(--border-color);
+		overflow: hidden;
+	}
+
+	.card-header {
+		padding: 1.25rem 1.5rem;
+		border-bottom: 1px solid var(--border-color);
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1rem;
+		background-color: #ffffff;
+	}
+
+	.card-header h2 {
+		font-size: 1.1rem;
+		font-weight: 600;
+		margin: 0;
+		color: #1e293b;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	/* --- 5. ALERTES CRITIQUES --- */
+	.alert-list {
+		padding: 0;
+		margin: 0;
+	}
+
+	.alert-item {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+		padding: 1.25rem 1.5rem;
+		border-bottom: 1px solid var(--border-color);
+		font-size: 0.9rem;
+	}
+
+	.alert-item:last-child {
+		border-bottom: none;
+	}
+
+	.alert-time {
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		color: var(--text-muted);
+		min-width: 90px;
+		flex-shrink: 0;
+	}
+
+	.alert-item p {
+		margin: 0;
+		flex-grow: 1;
+		line-height: 1.4;
+	}
+
+	.alert-action {
+		color: var(--primary);
+		text-decoration: none;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.alert-action:hover {
+		text-decoration: underline;
+	}
+
+	/* Variations fond alerte */
+	.alert-item.critical {
+		background-color: #fef2f2;
+		border-left: 4px solid var(--danger);
+	}
+	.alert-item.warning {
+		background-color: #fffbeb;
+		border-left: 4px solid var(--warning);
+	}
+	.alert-item.info {
+		background-color: #ecfeff;
+		border-left: 4px solid var(--info);
+	}
+
+	/* --- 6. BARRE DE FILTRES --- */
+	.filter-section {
+		margin-bottom: 2rem;
+	}
+
+	.filter-bar {
+		background: var(--card-bg);
+		padding: 1rem;
+		border-radius: var(--radius);
+		box-shadow: var(--shadow);
+		display: flex;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+
+	.search-input-wrapper {
+		flex-grow: 2;
+		min-width: 250px;
+	}
+
+	.select-wrapper {
+		flex-grow: 1;
+		min-width: 180px;
+	}
+
+	.form-control {
+		width: 100%;
+		padding: 0.625rem 0.75rem;
+		border: 1px solid #cbd5e1;
+		border-radius: var(--radius);
+		font-size: 0.875rem;
+		background-color: #fff;
+		color: var(--text-main);
+		outline: none;
+		transition: var(--transition);
+		box-sizing: border-box;
+	}
+
+	.form-control:focus {
+		border-color: var(--primary);
+		box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+	}
+
+	.btn-filter {
+		background-color: #475569;
+		color: white;
+		border: none;
+		padding: 0.625rem 1.25rem;
+		border-radius: var(--radius);
+		font-weight: 600;
+		cursor: pointer;
+		font-size: 0.875rem;
+	}
+
+	.btn-filter:hover {
+		background-color: #334155;
+	}
+
+	/* --- 7. TABLEAU PRINCIPAL & BADGES --- */
+	.responsive-table-wrapper {
+		width: 100%;
+		overflow-x: auto;
+	}
+
+	.custom-table {
+		width: 100%;
+		border-collapse: collapse;
+		text-align: left;
+		font-size: 0.9rem;
+	}
+
+	.custom-table th {
+		background-color: #f8fafc;
+		color: #475569;
+		font-weight: 600;
+		padding: 1rem 1.5rem;
+		border-bottom: 1px solid var(--border-color);
+		text-transform: uppercase;
+		font-size: 0.75rem;
+		letter-spacing: 0.05em;
+	}
+
+	.custom-table td {
+		padding: 1rem 1.5rem;
+		border-bottom: 1px solid var(--border-color);
+		vertical-align: middle;
+	}
+
+	.custom-table tbody tr:hover {
+		background-color: #f8fafc;
+	}
+
+	/* Infos véhicules */
+	.vehicle-info {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.plate-number {
+		font-family: monospace;
+		font-weight: 700;
+		background: #e2e8f0;
+		padding: 0.15rem 0.4rem;
+		border-radius: 4px;
+		width: fit-content;
+		font-size: 0.85rem;
+		color: #1e293b;
+	}
+
+	.vehicle-model {
+		font-size: 0.8rem;
+		color: var(--text-muted);
+		margin-top: 0.25rem;
+	}
+
+	/* Badges Produits */
+	.badge {
+		display: inline-flex;
+		padding: 0.25rem 0.5rem;
+		border-radius: 4px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+
+	.badge-danger {
+		background: #fee2e2;
+		color: #991b1b;
+	}
+	.badge-info {
+		background: #e0f2fe;
+		color: #0369a1;
+	}
+
+	.badge-product {
+		padding: 0.25rem 0.6rem;
+		border-radius: 20px;
+		font-size: 0.8rem;
+	}
+	.badge-product.sp {
+		background: #fff7ed;
+		color: #c2410c;
+		border: 1px solid #ffedd5;
+	} /* Sans plomb */
+	.badge-product.gazole {
+		background: #f0fdf4;
+		color: #15803d;
+		border: 1px solid #dcfce7;
+	} /* Gazole */
+	.badge-product.jet {
+		background: #f0f9ff;
+		color: #1d4ed8;
+		border: 1px solid #e0f2fe;
+	} /* Jet A-1 */
+	.badge-product.fioul {
+		background: #f1f5f9;
+		color: #334155;
+		border: 1px solid #e2e8f0;
+	} /* Fioul */
+	.badge-product.empty {
+		background: #fff1f2;
+		color: #be123c;
+		border: 1px solid #ffe4e6;
+	} /* Vide */
+
+	/* Pilules de statut opérationnel */
+	.status-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.25rem 0.75rem;
+		border-radius: 50px;
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+	.status-pill::before {
+		content: "";
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+	}
+
+	.status-in-progress {
+		background: #e0f2fe;
+		color: #0369a1;
+	}
+	.status-in-progress::before {
+		background: #0284c7;
+	}
+
+	.status-loading {
+		background: #fef3c7;
+		color: #92400e;
+	}
+	.status-loading::before {
+		background: #d97706;
+	}
+
+	.status-maintenance {
+		background: #f1f5f9;
+		color: #475569;
+	}
+	.status-maintenance::before {
+		background: #64748b;
+	}
+
+	.status-available {
+		background: #dcfce7;
+		color: #166534;
+	}
+	.status-available::before {
+		background: #22c55e;
+	}
+
+	.status-error {
+		background: #fee2e2;
+		color: #991b1b;
+	}
+	.status-error::before {
+		background: #ef4444;
+	}
+
+	/* Boutons d'action */
+	.btn-icon {
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: 0.35rem;
+		color: #64748b;
+		font-size: 1rem;
+		transition: var(--transition);
+	}
+
+	.btn-icon:hover {
+		color: var(--primary);
+	}
+	.btn-icon.text-warning:hover {
+		color: var(--warning);
+	}
+
+	/* Pagination */
+	.table-pagination {
+		padding: 1rem 1.5rem;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		border-top: 1px solid var(--border-color);
+		font-size: 0.85rem;
+		color: var(--text-muted);
+	}
+
+	.table-pagination p {
+		margin: 0;
+	}
+
+	.pagination-buttons {
+		display: flex;
+		gap: 0.25rem;
+	}
+
+	.btn-page {
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		padding: 0.4rem 0.75rem;
+		font-size: 0.85rem;
+		border-radius: 4px;
+		cursor: pointer;
+		color: #475569;
+	}
+
+	.btn-page.active {
+		background: var(--primary);
+		color: white;
+		border-color: var(--primary);
+	}
+
+	.btn-page.disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+
+	/* --- 8. TIMELINE DES ROTATIONS (GPS) --- */
+	.rotations-timeline {
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.timeline-card {
+		background: #f8fafc;
+		border: 1px solid var(--border-color);
+		padding: 1rem;
+		border-radius: var(--radius);
+	}
+
+	.timeline-header {
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.85rem;
+		margin-bottom: 0.5rem;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.route-badge {
+		font-weight: 700;
+		color: #334155;
+	}
+	.route-load {
+		color: var(--primary);
+	}
+	.route-north {
+		color: var(--info);
+	}
+
+	.time-estimed {
+		font-family: monospace;
+		background: #e2e8f0;
+		padding: 0.1rem 0.4rem;
+		border-radius: 4px;
+		font-weight: 600;
+	}
+
+	.timeline-card p {
+		margin: 0 0 0.75rem;
+		font-size: 0.875rem;
+	}
+
+	/* Barres de progression */
+	.progress-bar-container {
+		background: #e2e8f0;
+		height: 8px;
+		border-radius: 10px;
+		overflow: hidden;
+	}
+
+	.progress-bar-fill {
+		background: linear-gradient(90deg, var(--primary), var(--info));
+		height: 100%;
+		border-radius: 10px;
+		transition: width 0.5s ease;
+	}
+
+	/* --- 9. PLANNING DE CONFORMITÉ --- */
+	.section-intro-text {
+		padding: 0 1.5rem;
+		color: var(--text-muted);
+		font-size: 0.9rem;
+		margin: 0 0 1.25rem;
+	}
+
+	.grid-two-columns {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 1.5rem;
+		padding: 0 1.5rem 1.5rem;
+	}
+
+	.schedule-list h3 {
+		font-size: 0.9rem;
+		color: #475569;
+		margin-top: 0;
+		margin-bottom: 0.75rem;
+		font-weight: 600;
+	}
+
+	.schedule-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+		padding: 0.75rem;
+		border-radius: 6px;
+		background: #f8fafc;
+		margin-bottom: 0.5rem;
+		font-size: 0.85rem;
+	}
+
+	.date-badge {
+		font-family: monospace;
+		font-weight: 700;
+		padding: 0.2rem 0.5rem;
+		border-radius: 4px;
+		white-space: nowrap;
+	}
+
+	.item-danger .date-badge {
+		background: #fee2e2;
+		color: #ef4444;
+	}
+	.item-warning .date-badge {
+		background: #fffbeb;
+		color: #f59e0b;
+	}
+	.item-normal .date-badge {
+		background: #f1f5f9;
+		color: #64748b;
+	}
+
+	.schedule-item p {
+		margin: 0;
+		line-height: 1.4;
+	}
+
+	/* ==========================================================================
+	MEDIA QUERIES (RESPONSIVE)
+	========================================================================== */
+	@media(max-width: 768px) {
+		.page-header {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.header-actions {
+			width: 100%;
+		}
+
+		.header-actions .btn {
+			flex-grow: 1;
+			justify-content: center;
+		}
+
+		.alert-item {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.5rem;
+		}
+
+		.alert-action {
+			align-self: flex-end;
+		}
+	}
+</style>
+
+<main
+	class="dashboard-container">
+	{# SECTION 1: EN-TÊTE DE PAGE & ACTIONS RAPIDES #}
+	<div class="page-header">
+		<div class="header-title">
+			<h1>Suivi et Gestion de la Flotte</h1>
+			<p class="subtitle">Supervision en temps réel des camions-citernes et hydrocarbures</p>
+		</div>
+		<div class="header-actions">
+			<button class="btn btn-secondary">
+				<img src="images/Rapport.svg" alt="Export" width="16" height="16">
+				Exporter le registre (PDF/Excel)
+			</button>
+			<button class="btn btn-primary">
+				<i class="fa-solid fa-plus"></i>
+				Ajouter une nouvelle citerne
+			</button>
+		</div>
+	</div>
+
+	<hr
+	class="section-divider">
+
+	{# SECTION 2: STATISTIQUES AVANCÉES DE LA FLOTTE #}
+	<section class="stats-grid">
+		<div class="stat-card total">
+			<div class="stat-icon-wrapper">
+				<img src="images/bx-truck.svg" alt="Total">
+			</div>
+			<div class="stat-details">
+				<h2>32</h2>
+				<h3>Total Véhicules</h3>
+				<p class="stat-trend positive">+2 ce mois-ci</p>
+			</div>
+		</div>
+
+		<div class="stat-card success">
+			<div class="stat-icon-wrapper">
+				<span class="status-indicator online"></span>
+			</div>
+			<div class="stat-details">
+				<h2>24</h2>
+				<h3>En Mission / En Route</h3>
+				<p class="stat-subtext">Axe Tana - Tamatave / Majunga</p>
+			</div>
+		</div>
+
+		<div class="stat-card warning">
+			<div class="stat-icon-wrapper">
+				<img src="images/cle.png" alt="Maintenance">
+			</div>
+			<div class="stat-details">
+				<h2>5</h2>
+				<h3>En Maintenance</h3>
+				<p class="stat-subtext">3 préventives, 2 correctives</p>
+			</div>
+		</div>
+
+		<div class="stat-card danger">
+			<div class="stat-icon-wrapper">
+				<img src="images/bx-shield-alt-2.svg" alt="Alerte">
+			</div>
+			<div class="stat-details">
+				<h2>3</h2>
+				<h3>Immobilisés / Alertes</h3>
+				<p class="stat-trend negative">Urgent: Jauge défectueuse</p>
+			</div>
+		</div>
+	</section>
+
+	{# SECTION 3: ALERTES CRITIQUES & COMPLIANCE (Ajoute du volume et du réalisme) #}
+	<section class="alerts-section">
+		<div class="section-card alert-box">
+			<div class="card-header">
+				<h2>
+					<i class="fa-solid fa-triangle-exclamation"></i>
+					Alertes et Conformités Critiques</h2>
+				<span class="badge badge-danger">3 Actions requises</span>
+			</div>
+			<div class="alert-list">
+				<div class="alert-item critical">
+					<span class="alert-time">Aujourd'hui</span>
+					<p>
+						<strong>Camion TU 4512 M1G:</strong>
+						Le contrôle de la cuve hydrocarbure a expiré. Risque de non-conformité au chargement au dépôt Galana.</p>
+					<a href="#" class="alert-action">Planifier l'inspection</a>
+				</div>
+				<div class="alert-item warning">
+					<span class="alert-time">Hier</span>
+					<p>
+						<strong>Camion TAA 7895:</strong>
+						Anomalie détectée sur la consommation de Gazole lors du dernier trajet (écart de 12% par rapport à la moyenne estimée).</p>
+					<a href="#" class="alert-action">Vérifier les données GPS</a>
+				</div>
+				<div class="alert-item info">
+					<span class="alert-time">Il y a 2 jours</span>
+					<p>
+						<strong>Maintenance préventive:</strong>
+						4 véhicules approchent des 10 000 km depuis la dernière vidange de pont.</p>
+					<a href="#" class="alert-action">Voir les véhicules</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	{# SECTION 4: BARRE DE RECHERCHE ET FILTRES DYNAMIQUES #}
+	<section class="filter-section">
+		<div class="filter-bar">
+			<div class="search-input-wrapper">
+				<input type="text" placeholder="Rechercher par immatriculation, chauffeur, badge..." class="form-control">
+			</div>
+			<div class="select-wrapper">
+				<select class="form-control">
+					<option value="">Tous les types de produit</option>
+					<option value="sp">Sans Plomb (SP)</option>
+					<option value="gazole">Gazole</option>
+					<option value="fioul">Fioul / Jet A-1</option>
+				</select>
+			</div>
+			<div class="select-wrapper">
+				<select class="form-control">
+					<option value="">Tous les statuts</option>
+					<option value="route">En route</option>
+					<option value="depot">Au dépôt (Chargement)</option>
+					<option value="maintenance">Garage</option>
+					<option value="dispo">Disponible</option>
+				</select>
+			</div>
+			<button class="btn btn-filter">
+				Filtrer les résultats
+			</button>
+		</div>
+	</section>
+
+	{# SECTION 5: TABLEAU PRINCIPAL DE GESTION DES VÉHICULES #}
+	<section class="table-section">
+		<div class="section-card">
+			<div class="card-header">
+				<h2>Registre détaillé des Camions-Citernes</h2>
+				<span class="table-count">Affichage de 1 à 6 sur 32 véhicules</span>
+			</div>
+			<div class="responsive-table-wrapper">
+				<table class="custom-table">
+					<thead>
+						<tr>
+							<th>Véhicule</th>
+							<th>Chauffeur Assigné</th>
+							<th>Capacité Cuve</th>
+							<th>Produit Actuel</th>
+							<th>Dernière Position / Axe</th>
+							<th>Statut Opérationnel</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						{# Ligne 1: En mission #}
+						<tr>
+							<td>
+								<div class="vehicle-info">
+									<span class="plate-number">TAA 1234 M1G</span>
+									<span class="vehicle-model">Scania G440 - Remorque Citerne</span>
+								</div>
+							</td>
+							<td>Ranaivo Toky</td>
+							<td>
+								<strong>35 000 L</strong>
+								(3 compartiments)</td>
+							<td>
+								<span class="badge badge-product sp">Sans Plomb</span>
+							</td>
+							<td>En route - Moramanga (RN2)</td>
+							<td>
+								<span class="status-pill status-in-progress">En Mission</span>
+							</td>
+							<td>
+								<div class="actions-dropdown">
+									<button class="btn-icon" title="Voir les détails">
+										<i class="fa-solid fa-eye"></i>
+									</button>
+									<button class="btn-icon text-warning" title="Modifier">
+										<i class="fa-solid fa-pen"></i>
+									</button>
+								</div>
+							</td>
+						</tr>
+						{# Ligne 2: Au dépôt #}
+						<tr>
+							<td>
+								<div class="vehicle-info">
+									<span class="plate-number">TAB 5678 M1G</span>
+									<span class="vehicle-model">Mercedes-Benz Actros</span>
+								</div>
+							</td>
+							<td>Andria Herilaza</td>
+							<td>
+								<strong>40 000 L</strong>
+								(4 compartiments)</td>
+							<td>
+								<span class="badge badge-product gazole">Gazole</span>
+							</td>
+							<td>Dépôt Galana - Tamatave</td>
+							<td>
+								<span class="status-pill status-loading">Chargement</span>
+							</td>
+							<td>
+								<div class="actions-dropdown">
+									<button class="btn-icon" title="Voir les détails">
+										<i class="fa-solid fa-eye"></i>
+									</button>
+									<button class="btn-icon text-warning" title="Modifier">
+										<i class="fa-solid fa-pen"></i>
+									</button>
+								</div>
+							</td>
+						</tr>
+						{# Ligne 3: En maintenance #}
+						<tr>
+							<td>
+								<div class="vehicle-info">
+									<span class="plate-number">TAD 9101 M1G</span>
+									<span class="vehicle-model">Renault Kerax 440</span>
+								</div>
+							</td>
+							<td>
+								<span class="text-muted">Aucun (Garage)</span>
+							</td>
+							<td>
+								<strong>30 000 L</strong>
+								(2 compartiments)</td>
+							<td>
+								<span class="badge badge-product empty">Vide (Nettoyé)</span>
+							</td>
+							<td>Atelier Central - Ankorondrano</td>
+							<td>
+								<span class="status-pill status-maintenance">Maintenance</span>
+							</td>
+							<td>
+								<div class="actions-dropdown">
+									<button class="btn-icon" title="Voir les détails">
+										<i class="fa-solid fa-eye"></i>
+									</button>
+									<button class="btn-icon text-warning" title="Modifier">
+										<i class="fa-solid fa-pen"></i>
+									</button>
+								</div>
+							</td>
+						</tr>
+						{# Ligne 4: En mission longue #}
+						<tr>
+							<td>
+								<div class="vehicle-info">
+									<span class="plate-number">TAE 2345 M1G</span>
+									<span class="vehicle-model">Volvo FMX 460</span>
+								</div>
+							</td>
+							<td>Rakoto Jean</td>
+							<td>
+								<strong>38 000 L</strong>
+								(3 compartiments)</td>
+							<td>
+								<span class="badge badge-product jet">Jet A-1</span>
+							</td>
+							<td>Axe Antsirabe - Fianarantsoa</td>
+							<td>
+								<span class="status-pill status-in-progress">En Mission</span>
+							</td>
+							<td>
+								<div class="actions-dropdown">
+									<button class="btn-icon" title="Voir les détails">
+										<i class="fa-solid fa-eye"></i>
+									</button>
+									<button class="btn-icon text-warning" title="Modifier">
+										<i class="fa-solid fa-pen"></i>
+									</button>
+								</div>
+							</td>
+						</tr>
+						{# Ligne 5: Disponible en réserve #}
+						<tr>
+							<td>
+								<div class="vehicle-info">
+									<span class="plate-number">TAF 6789 M1G</span>
+									<span class="vehicle-model">Scania R480</span>
+								</div>
+							</td>
+							<td>Ravelo Solo</td>
+							<td>
+								<strong>35 000 L</strong>
+								(3 compartiments)</td>
+							<td>
+								<span class="badge badge-product gazole">Gazole</span>
+							</td>
+							<td>Parking Base - Tana</td>
+							<td>
+								<span class="status-pill status-available">Disponible</span>
+							</td>
+							<td>
+								<div class="actions-dropdown">
+									<button class="btn-icon" title="Voir les détails">
+										<i class="fa-solid fa-eye"></i>
+									</button>
+									<button class="btn-icon text-warning" title="Modifier">
+										<i class="fa-solid fa-pen"></i>
+									</button>
+								</div>
+							</td>
+						</tr>
+						{# Ligne 6: Alerte critique jauge #}
+						<tr>
+							<td>
+								<div class="vehicle-info">
+									<span class="plate-number">TU 4512 M1G</span>
+									<span class="vehicle-model">Mercedes-Benz Actros</span>
+								</div>
+							</td>
+							<td>Rabe Eric</td>
+							<td>
+								<strong>40 000 L</strong>
+								(4 compartiments)</td>
+							<td>
+								<span class="badge badge-product fioul">Fioul Lourd</span>
+							</td>
+							<td>Zone d'attente Dépôt - Tana</td>
+							<td>
+								<span class="status-pill status-error">Bloqué (Alerte)</span>
+							</td>
+							<td>
+								<div class="actions-dropdown">
+									<button class="btn-icon" title="Voir les détails">
+										<i class="fa-solid fa-eye"></i>
+									</button>
+									<button class="btn-icon text-warning" title="Modifier">
+										<i class="fa-solid fa-pen"></i>
+									</button>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="table-pagination">
+				<p>Affichage de 6 sur 32 entrées</p>
+				<div class="pagination-buttons">
+					<button class="btn-page disabled">Précédent</button>
+					<button class="btn-page active">1</button>
+					<button class="btn-page">2</button>
+					<button class="btn-page">3</button>
+					<button class="btn-page">Suivant</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	{# SECTION 6: SUIVI DES ROTATIONS & TRAJETS EN COURS (Effet de profondeur et scroll) #}
+	<section class="rotations-section">
+		<div class="section-card">
+			<div class="card-header">
+				<h2>Rotations majeures en cours (Axe RN2 / RN4 / RN7)</h2>
+				<span class="badge badge-info">Mise à jour GPS automatique</span>
+			</div>
+			<div class="rotations-timeline">
+				<div class="timeline-card">
+					<div class="timeline-header">
+						<span class="route-badge">Tana → Tamatave (Retour à vide)</span>
+						<span class="time-estimed">Arrivée estimée : 14:30</span>
+					</div>
+					<p>
+						<strong>Camion:</strong>
+						TAA 1234 M1G |
+						<strong>Progression:</strong>
+						65% effectué (Passage à Brickaville).</p>
+					<div class="progress-bar-container">
+						<div class="progress-bar-fill" style="width: 65%;"></div>
+					</div>
+				</div>
+
+				<div class="timeline-card">
+					<div class="timeline-header">
+						<span class="route-badge route-load">Tamatave → Tana (Plein SP)</span>
+						<span class="time-estimed">Arrivée estimée : 19:15</span>
+					</div>
+					<p>
+						<strong>Camion:</strong>
+						TAB 5678 M1G |
+						<strong>Progression:</strong>
+						20% effectué (Sortie de la zone portuaire de Tamatave).</p>
+					<div class="progress-bar-container">
+						<div class="progress-bar-fill" style="width: 20%;"></div>
+					</div>
+				</div>
+
+				<div class="timeline-card">
+					<div class="timeline-header">
+						<span class="route-badge route-north">Tana → Majunga (Livraison Station)</span>
+						<span class="time-estimed">Arrivée estimée : Demain 09:00</span>
+					</div>
+					<p>
+						<strong>Camion:</strong>
+						TAE 2345 M1G |
+						<strong>Progression:</strong>
+						45% effectué (Halte obligatoire de nuit à Maevatanana).</p>
+					<div class="progress-bar-container">
+						<div class="progress-bar-fill" style="width: 45%;"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	{# SECTION 7: VÉRIFICATION TECHNIQUE & PLANNING DES PROCHAINS PASSAGES AUX MINES #}
+	<section class="compliance-schedule">
+		<div class="section-card">
+			<div class="card-header">
+				<h2>Planning des contrôles de conformité obligatoires (Mines & Cuves)</h2>
+			</div>
+			<p class="section-intro-text">
+				Le transport de matières dangereuses de classe 3 exige une inspection rigoureuse des étanchéités de vannes, des clapets de sécurité et du système de jaugeage électronique.
+			</p>
+			<div class="grid-two-columns">
+				<div class="schedule-list">
+					<h3>Échéances à moins de 30 jours</h3>
+					<div class="schedule-item item-danger">
+						<span class="date-badge">22 Juin</span>
+						<p>
+							<strong>TAB 9101 M1G</strong>
+							— Épreuve d'étanchéité de la cuve (Obligatoire tous les 3 ans).</p>
+					</div>
+					<div class="schedule-item item-warning">
+						<span class="date-badge">02 Juillet</span>
+						<p>
+							<strong>TAF 6789 M1G</strong>
+							— Visite technique périodique (Axe de freinage et limiteur de vitesse).</p>
+					</div>
+				</div>
+				<div class="schedule-list">
+					<h3>Échéances à moins de 90 jours</h3>
+					<div class="schedule-item item-normal">
+						<span class="date-badge">18 Août</span>
+						<p>
+							<strong>TAA 1234 M1G</strong>
+							— Renouvellement de l'agrément de transport de matières dangereuses (TMD).</p>
+					</div>
+					<div class="schedule-item item-normal">
+						<span class="date-badge">05 Septembre</span>
+						<p>
+							<strong>TAB 5678 M1G</strong>
+							— Étalonnage des capteurs de fond et sondes de température de cargaison.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</main>{% endblock %}

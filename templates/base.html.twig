@@ -1,24 +1,105 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+	<head>
+		<meta charset="UTF-8">
+		<title>
+			{% block title %}Welcome!
+			{% endblock %}
+		</title>
+		<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>"> {% block stylesheets %}{% endblock %}
+		<link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+		{% block javascripts %}
+			{% block importmap %}
+				{{ importmap('app') }}
+			{% endblock %}
+		{% endblock %}
 
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+		{% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
+		{% if frankenphpHotReload %}
+			<meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
+			<script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+			<script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+		{% endif %}
+	</head>
+	<body>
+
+		<header>
+			<div id="logo-principale">
+				<img src="images/logo_image.png" class="logoImagePetro" alt="Logo PetroFleet" width="70" height="70">
+				<div class="logo-titre">
+					PetroFleet
+					<em>Madagascar</em>
+				</div>
+			</div>
+
+			<nav
+				class="sidebar">
+				{# 1. Lien ho an'ny Accueil (app_home) #}
+				<a href="{{ path('app_home') }}" class="{{ app.request.attributes.get('_route') == 'app_home' ? 'active' : '' }}">
+					Accueil
+				</a>
+				{# 2. Lien ho an'ny Services (app_service) #}
+				<a href="{{ path('app_service') }}" class="{{ app.request.attributes.get('_route') == 'app_service' ? 'active' : '' }}">
+					Services
+				</a>
+
+				<a href="{{ path('app_vehicule') }}" class="{{ app.request.attributes.get('_route') == 'app_vehicule' ? 'active' : '' }}">
+					Véhicules
+				</a>
+
+				<a href="{{ path('app_suivi') }}" class="{{ app.request.attributes.get('_route') == 'app_suivi' ? 'active' : '' }}">
+					Suivi
+				</a>
+
+				<a href="{{ path('app_statistique') }}" class="{{ app.request.attributes.get('_route') == 'app_statistique' ? 'active' : '' }}">
+					Statistiques
+				</a>
+
+				<a href="{{ path('app_a_propos') }}" class="{{ app.request.attributes.get('_route') == 'app_a_propos' ? 'active' : '' }}">
+					à propos
+				</a>
+
+				<a href="{{ path('app_contact') }}" class="{{ app.request.attributes.get('_route') == 'app_contact' ? 'active' : '' }}">
+					Contact
+				</a>
+
+			</nav>
+
+			<div class="header-btns">
+				<a href="{{ path('app_login') }}" class="btn-connexion">
+					<img src="images/user-solid.png" alt="Lg" class="user-icon" width="20" height="20">Connexion
+				</a>
+			</div>
+		</header>
+
+		<main>
+			{% block body %}{% endblock %}
+		</main>
+
+		<footer>
+			<div class="navbar">
+				<p>Nos coordonnées :</p>
+				<a href="tel:+261347467978">📞+261 34 74 679 78</a>
+				<a href="mailto:contact@petrofleet.mg">✉️petrofleet@gmail.com</a>
+				<a href="https://www.google.com/maps/place/Antananarivo,+Madagascar" target="_blank">📍Antananarivo, Madagascar</a>
+			</div>
+
+			<div class="reseau">
+				<p>Rejoignez-nous sur :</p>
+				<div class="reseau-liens cta">
+					<a href="https://www.facebook.com/" target="_blank"><img src="images/facebook-brands-solid-full.svg" alt="fb" class="fb-icon" width="30"></a>
+					<a href="https://x.com/?lang=fr" target="_blank"><img src="images/x-twitter-brands-solid-full.svg" alt="x" class="X-icon" width="30"></a>
+					<a href="https://fr.linkedin.com/" target="_blank"><img src="images/linkedin-brands-solid-full.svg" alt="in" class="In-icon" width="30"></a>
+					<a href="https://www.youtube.com/" target="_blank"><img src="images/youtube-brands-solid-full.svg" alt="yt" class="yt-icon" width="30"></a>
+				</div>
+			</div>
+
+			<div class="copyright">
+				<p>&copy;Copyright
+					{{ "now"|date("Y") }}
+					<em>PetroFleet</em>. Tous droits réservés.</p>
+			</div>
+		</footer>
+	</body>
 </html>

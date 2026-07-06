@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>
+			{% block title %}
+				Inscription | PetroFleet
+
+			{% endblock %}
+
+		</title>
+		<link rel="stylesheet" href="css/style-inscription.css">
+	</head>
+	<body>
+		{% block body %}
+
+			<div class="box-login">
+				<div class="form-box login">
+					<div id="logo-principale">
+						<img src="images/logo_image.png" class="logoImagePetro" alt="Logo PetroFleet" width="70" height="70">
+					</div>
+					<h2>Inscrivez-vous</h2>
+					<p>Veuillez entrer vos coordonnées</p>
+
+					<form action="#" method="post">
+						<div class="input-box">
+							<img src="images/user-solid-full(1).svg" class="user-icon" alt="user-icon" width="18">
+							<input type="text" required>
+							<label>Nom d'utilisateur</label>
+						</div>
+
+						<div class="input-box">
+							<img src="images/envelope-solid-full.svg" class="user-icon" alt="email-icon" width="18">
+							<input type="email" required>
+							<label>Email</label>
+						</div>
+
+						<div class="input-box">
+							<img src="images/lock-solid-full.svg" class="user-icon" alt="lock" width="18">
+							<input type="password" required>
+							<label>Mot de passe</label>
+						</div>
+
+						<button class="btn-login" type="submit">S'inscrire</button>
+
+						<div class="register-login">
+							<p>Vous avez déjà un compte?
+								<a href=" {{ path('app_login') }} ">Se connecter</a>
+							</p>
+						</div>
+					</form>
+				</div>
+			</div>
+		{% endblock %}
+	</body>
+</html>

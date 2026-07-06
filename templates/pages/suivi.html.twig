@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	Gestion de Véhicules | Suivi en Temps Réel
+{% endblock %}
+
+{% block body %}
+	<style>
+		.terminal-container {
+			max-width: 1300px;
+			margin: 40px auto;
+			padding: 0 20px;
+			font-family: Monaco, Consolas, monospace;
+		}
+		.log-box {
+			background: #1a202c;
+			color: #48bb78;
+			padding: 20px;
+			border-radius: 4px;
+			font-size: 13px;
+			line-height: 1.5;
+			overflow-y: auto;
+			max-height: 300px;
+			border: 1px solid #2d3748;
+		}
+		.route-card {
+			background: #fff;
+			border: 1px solid #e2e8f0;
+			padding: 20px;
+			border-radius: 4px;
+			margin-bottom: 20px;
+		}
+	</style>
+
+	<div class="terminal-container">
+		<div style="background: #1a202c; padding: 25px; color: white; border-radius: 4px; margin-bottom: 30px; border-bottom: 4px solid #48bb78;">
+			<h1 style="margin: 0; font-size: 22px; color: #48bb78;">> TÉLÉMÉTRIE_ET_SUPERVISION_FLUX [ONLINE]</h1>
+			<p style="margin: 5px 0 0 0; color: #718096; font-size: 13px;">Interfaçage direct avec le récepteur GPS des modules embarqués pour le tracking cartographique et la détection d'anomalies de pression.</p>
+		</div>
+
+		<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 40px;">
+			<div>
+				<h3 style="color: #2d3748; margin-top: 0;">
+					CONVOIS EN COURS DE TRANSIT SUR ROUTE</h3>
+
+				<div class="route-card" style="border-left: 4px solid #48bb78;">
+					<div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 15px;">
+						<span>UNITÉ_TAB-1234 (Mercedes Actros)</span>
+						<span style="color: #48bb78;">SPEED: 52 Km/h</span>
+					</div>
+					<p style="font-size: 14px; margin: 10px 0; color: #4a5568;">
+						<strong>Position géologique :</strong>
+						RN7 - Kilomètre 182 (Proche d'Antsirabe). Transit stable vers la Province Sud.</p>
+					<div style="background: #edf2f7; padding: 10px; font-size: 12px; color: #718096; border-radius: 3px;">
+						🛰️ Lat: -19.8654 // Long: 47.0321 | RSSI Signal: Fort
+					</div>
+				</div>
+
+				<div class="route-card" style="border-left: 4px solid #ed8936;">
+					<div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 15px;">
+						<span>UNITÉ_TBA-5678 (Scania G440)</span>
+						<span style="color: #ed8936;">SPEED: 0 Km/h (Arrêt)</span>
+					</div>
+					<p style="font-size: 14px; margin: 10px 0; color: #4a5568;">
+						<strong>Position géologique :</strong>
+						RN2 - Falaise de Mandraka (Zone d'arrêt d'urgence sécurisé). Pause technique moteur.</p>
+					<div style="background: #edf2f7; padding: 10px; font-size: 12px; color: #718096; border-radius: 3px;">
+						🛰️ Lat: -18.9102 // Long: 47.9245 | Motif: Contrôle de la chauffe des plaquettes de freins
+					</div>
+				</div>
+
+				<div class="route-card" style="border-left: 4px solid #48bb78;">
+					<div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 15px;">
+						<span>UNITÉ_TBB-9012 (Volvo FH16)</span>
+						<span style="color: #48bb78;">SPEED: 48 Km/h</span>
+					</div>
+					<p style="font-size: 14px; margin: 10px 0; color: #4a5568;">
+						<strong>Position géologique :</strong>
+						Axe de contournement Anosizato-Ivato. Convoi spécial hydrocarbure d'aviation.</p>
+					<div style="background: #edf2f7; padding: 10px; font-size: 12px; color: #718096; border-radius: 3px;">
+						🛰️ Lat: -18.8012 // Long: 47.4812 | Destination finale: Hub Carburant Aérodrome Ivato
+					</div>
+				</div>
+			</div>
+
+			<div>
+				<h3 style="color: #2d3748; margin-top: 0;">🔒 VERROUILLAGE SÉCURITÉ CUVES</h3>
+				<div style="background: white; border: 1px solid #e2e8f0; padding: 20px; border-radius: 4px;">
+					<h4 style="margin-top: 0; color: #e53e3e;">[CAPTEURS INTEGRITÉ VANNE]</h4>
+					<p style="font-size: 13px; color: #4a5568; line-height: 1.5;">Les vannes d'évacuation pneumatiques sont bloquées par des électroaimants asservis à la position géographique. Aucun déchargement n'est possible en dehors des zones d'usine enregistrées.</p>
+
+					<div style="border-top: 1px solid #edf2f7; padding-top: 15px; font-size: 13px;">
+						<div style="margin-bottom: 10px;">🔴 Vanne CC-01 :
+							<strong style="color: #48bb78;">VERROUILLÉE</strong>
+						</div>
+						<div style="margin-bottom: 10px;">🔴 Vanne CC-02 :
+							<strong style="color: #48bb78;">VERROUILLÉE</strong>
+						</div>
+						<div>🔴 Vanne CC-03 :
+							<strong style="color: #e53e3e;">DÉVERROUILLÉE (Zone Dépôt)</strong>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div style="margin-bottom: 40px;">
+			<h3 style="color: #2d3748;">📋 FLUX DE LOGS SERVEUR EN TEMPS RÉEL (SYS-LOGS)</h3>
+			<div class="log-box">
+				[2026-06-15 05:14:22] [INFO] Unité TAB-1234 : Connexion établie avec la passerelle GPRS.<br>
+				[2026-06-15 05:22:01] [SUCCESS] Unité TBB-9012 : Entrée détectée dans le périmètre de sécurité Ivato.<br>
+				[2026-06-15 05:45:10] [WARNING] Unité TBA-5678 : Vitesse nulle prolongée (>15min) sur axe critique RN2.<br>
+				[2026-06-15 05:47:32] [INFO] Chauffeur TBA-5678 confirme : Arrêt préventif pour vérification mécanique OK.<br>
+				[2026-06-15 06:01:14] [INFO] Synchronisation des cuves Modbus effectuée. Écarts de volume : 0.00% detectés.
+			</div>
+		</div>
+
+		<div style="background: #edf2f7; padding: 25px; border-radius: 4px; border: 1px solid #cbd5e0;">
+			<h3 style="margin-top: 0; color: #2d3748; font-size: 16px;">⚠️ BULLETINS INFRASTRUCTURES & ALERTES PISTES</h3>
+			<p style="font-size: 13px; color: #4a5568; line-height: 1.6; margin: 0;">
+				<strong>Avis de sécurité RN2 :</strong>
+				Présence de fortes dégradations de la chaussée et de nids-de-poule profonds sur le tronçon de la Mandraka. Recommandation logicielle : Consigne de vitesse bride forcée à distance à 30 km/h pour toutes les citernes lourdes en transit sur cette section afin d'éviter les ondes de choc sur les supports d'essieux de cuves.
+			</p>
+		</div>
+	</div>
+{% endblock %}

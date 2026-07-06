@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion Véhicules | A propos
+{% endblock %}
+
+{% block body %}
+	<style>
+		.about-container {
+			max-width: 1100px;
+			margin: 40px auto;
+			padding: 0 20px;
+			font-family: sans-serif;
+			line-height: 1.7;
+		}
+		.timeline-item {
+			border-left: 3px solid #3182ce;
+			padding-left: 25px;
+			position: relative;
+			margin-bottom: 40px;
+		}
+		.timeline-item::before {
+			content: '';
+			width: 11px;
+			height: 11px;
+			background: #3182ce;
+			position: absolute;
+			left: -7px;
+			top: 7px;
+			border-radius: 50%;
+		}
+	</style>
+
+	<div class="about-container">
+		<div style="background: #2d3748; padding: 35px; color: white; border-radius: 4px; margin-bottom: 40px;">
+			<h1 style="margin: 0; font-size: 24px; text-transform: uppercase;">Origine et Objectifs de la Solution</h1>
+			<p style="margin: 10px 0 0 0; color: #a0aec0; font-size: 14px;">Conception d'un noyau applicatif robuste dédié à la sécurisation du transport pétrolier.</p>
+		</div>
+
+		<div style="background: white; border: 1px solid #e2e8f0; padding: 30px; border-radius: 4px; margin-bottom: 40px;">
+			<h3 style="margin-top: 0; color: #2d3748; font-size: 18px;">💡 Pourquoi avoir développé cette application ?</h3>
+			<p style="color: #2d3748; font-size: 15px;">
+				Le transport d'hydrocarbures à Madagascar fait face à deux défis majeurs : la dégradation fréquente des infrastructures de transport (RN2, RN7) augmentant le risque mécanique, et le besoin d'une traçabilité absolue des volumes liquides pour empêcher les détournements illicites de cargaisons.
+			</p>
+			<p style="color: #2d3748; font-size: 15px;">
+				Cette plateforme répond à ces problématiques en couplant le framework PHP
+				<strong>Symfony</strong>
+				à un système d'acquisition de données télémétriques. Elle centralise les données des camions pour offrir aux coordinateurs logistiques un panneau de contrôle unifié et inviolable.
+			</p>
+		</div>
+
+		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-bottom: 40px;">
+			<div style="background: #edf2f7; padding: 25px; border-radius: 4px;">
+				<h4 style="margin-top: 0; color: #2d3748;">🔒 Sécurité de la Donnée</h4>
+				<p style="font-size: 13px; color: #4a5568; margin: 0;">Chaque modification du statut d'un camion ou d'une cuve fait l'objet d'un log système chiffré et tracé, empêchant toute manipulation des volumes réels constatés en fin de parcours.</p>
+			</div>
+			<div style="background: #edf2f7; padding: 25px; border-radius: 4px;">
+				<h4 style="margin-top: 0; color: #2d3748;">📈 Robustesse Industrielle</h4>
+				<p style="font-size: 13px; color: #4a5568; margin: 0;">Le système est optimisé pour consommer un minimum de bande passante, garantissant la remontée continue des coordonnées GPS même dans les zones à faible couverture réseau.</p>
+			</div>
+			<div style="background: #edf2f7; padding: 25px; border-radius: 4px;">
+				<h4 style="margin-top: 0; color: #2d3748;">🌿 Responsabilité Environnementale</h4>
+				<p style="font-size: 13px; color: #4a5568; margin: 0;">En réduisant les kilomètres parcourus à vide grâce à nos algorithmes de routage, l'application participe à la baisse des rejets de particules fines.</p>
+			</div>
+		</div>
+
+		<div style="background: white; border: 1px solid #e2e8f0; padding: 35px; border-radius: 4px;">
+			<h3 style="margin-top: 0; color: #2d3748; margin-bottom: 30px;">⏱️ CHRONOLOGIE DU DÉPLOIEMENT APPLICATIF</h3>
+
+			<div class="timeline-item">
+				<span style="font-weight: bold; color: #2d3748; font-size: 14px;">Mars 2024 · Spécifications</span>
+				<p style="margin: 5px 0 0 0; font-size: 14px; color: #718096;">Étude d'impact logistique sur le terrain et modélisation de la base de données relationnelle sous MySQL.</p>
+			</div>
+
+			<div class="timeline-item">
+				<span style="font-weight: bold; color: #2d3748; font-size: 14px;">Janvier 2025 · Prototypage</span>
+				<p style="margin: 5px 0 0 0; font-size: 14px; color: #718096;">Développement du cœur applicatif sous Symfony, intégration des cartes de routage et des modules de sécurité de base.</p>
+			</div>
+
+			<div class="timeline-item" style="margin-bottom: 0;">
+				<span style="font-weight: bold; color: #3182ce; font-size: 14px;">Juin 2026 · Déploiement Stable v2.1</span>
+				<p style="margin: 5px 0 0 0; font-size: 14px; color: #718096;">Mise en production globale. Supervision active en temps réel des 32 citernes de la flotte nationale.</p>
+			</div>
+		</div>
+	</div>
+{% endblock %}

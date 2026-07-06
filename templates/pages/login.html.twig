@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>
+			{% block title %}
+				Connexion | PetroFleet
+			{% endblock %}
+		</title>
+		<link rel="stylesheet" href="css/style-connexion.css">
+	</head>
+	<body>
+		{% block body %}
+
+			<div class="box-login">
+				<div class="form-box login">
+					{# div peut avoir la style de la selecteur form-box et aussi login dans css #}
+					<div id="logo-principale">
+						<img src="images/logo_image.png" class="logoImagePetro" alt="Logo PetroFleet" width="70" height="70">
+					</div>
+					<h2>Connexion à votre compte</h2>
+					<p>Veuillez entrer vos identifiants</p>
+
+					<form action="#" method="post">
+						<div class="input-box">
+							<img src="images/user-solid-full(1).svg" class="user-icon" alt="user-icon" width="18">
+							<input type="text" required>
+							<label>Nom d'utilisateur</label>
+						</div>
+
+						<div class="input-box">
+							<img src="images/lock-solid-full.svg" class="user-icon" alt="lock" width="18">
+							<input type="password" required>
+							<label>Mot de passe</label>
+						</div>
+
+						<div class="mpd-oublie">
+							<label>
+								<input type="checkbox">
+								Se souvenir de moi
+							</label>
+							<a href="#">Mot de passe oublié ?</a>
+						</div>
+
+						<button class="btn-login" type="submit">Se connecter</button>
+
+						<div class="register-login">
+							<p>Vous n'avez pas un compte ?
+								<a href="{{ path('app_register') }}">S'inscrire</a>
+							</p>
+						</div>
+
+						<a href=" {{ path('app_home') }} " class="btn-backhome">Retourner à l'accueil</a>
+
+					</form>
+				</div>
+			</div>
+		{% endblock %}
+	</body>
+</html>
